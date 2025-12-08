@@ -1,0 +1,6 @@
+@Planificador_Eventos_UTP_HostAddress = http://localhost:5297
+
+GET {{Planificador_Eventos_UTP_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
