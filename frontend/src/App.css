@@ -1,38 +1,17 @@
-.App {
-  text-align: center;
+/* Estilo para la sección verde grande */
+.hero-section {
+  background-color: #28a745; /* Verde Bootstrap */
+  min-height: 60vh; /* Ocupa buena parte de la pantalla */
+  background: linear-gradient(135deg, #28a745 0%, #218838 100%);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.hero-section h1 {
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Efecto al pasar el mouse por las tarjetas */
+.card:hover {
+  transform: translateY(-5px);
+  transition: transform 0.3s ease;
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
 }
