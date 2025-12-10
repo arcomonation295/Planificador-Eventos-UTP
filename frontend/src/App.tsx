@@ -9,7 +9,7 @@ import { Home } from './Home';
 import { CrearEvento } from './CrearEvento';
 import { Dashboard } from './Dashboard';
 import { DetalleEvento } from './DetalleEvento';
-
+import { Registro } from './Registro';
 // Componente para esconder la barra de navegación en el Login
 const Layout = ({ children }: { children: React.ReactNode }) => {
     const location = useLocation();
@@ -63,6 +63,7 @@ function App() {
       <Layout>
         <Routes>
             {/* Ahora la ruta principal "/" redirige al Login primero */}
+            <Route path="/registro" element={<Registro />} />
             <Route path="/" element={<Login />} /> 
             <Route path="/login" element={<Login />} />
             <Route path="/inicio" element={<Home />} />

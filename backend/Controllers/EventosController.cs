@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace backend.Controllers;
 
-[Route("api/[controller]")]
+[Route("api/[controller]")] // Esto crea la ruta "api/Eventos"
 [ApiController]
 public class EventosController : ControllerBase
 {
@@ -15,26 +15,32 @@ public class EventosController : ControllerBase
         _context = context;
     }
 
-    // OBTENER TODOS LOS EVENTOS (GET)
+    // GET: api/eventos
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Evento>>> GetEventos()
     {
         return await _context.Eventos.ToListAsync();
     }
 
-    // CREAR UN EVENTO (POST)
+    // POST: api/eventos
     [HttpPost]
     public async Task<ActionResult<Evento>> PostEvento(Evento evento)
     {
-        // Asignamos un usuario por defecto si no viene ninguno
-        if (evento.IdUsuario == 0) evento.IdUsuario = 1;
-
-        _context.Eventos.Add(evento);
-        await _context.SaveChangesAsync();
-        return CreatedAtAction("GetEventos", new { id = evento.IdEvento }, evento);
+        try 
+        {
+            if (evento.IdUsuario == 0) evento.IdUsuario = 1;
+            
+            _context.Eventos.Add(evento);
+            await _context.SaveChangesAsync();
+            return CreatedAtAction("GetEventos", new { id = evento.IdEvento }, evento);
+        }
+        catch (Exception ex)
+        {
+            return BadRequest($"Error guardando: {ex.Message}");
+        }
     }
 
-    // ELIMINAR UN EVENTO (DELETE)
+    // DELETE: api/eventos/5
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteEvento(int id)
     {

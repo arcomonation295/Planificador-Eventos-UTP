@@ -17,6 +17,15 @@ public partial class Evento
 
     public int IdUsuario { get; set; }
 
-    // Fíjate en el signo de interrogación después de Usuario
+    public bool? PermitirAlbum { get; set; }
+
+    public virtual ICollection<Gasto> Gastos { get; set; } = new List<Gasto>();
+
     public virtual Usuario? IdUsuarioNavigation { get; set; }
+
+    public virtual ICollection<Invitado> Invitados { get; set; } = new List<Invitado>();
+
+    public virtual ICollection<Multimedia> Multimedia { get; set; } = new List<Multimedia>();
+
+    public virtual ICollection<Tarea> Tareas { get; set; } = new List<Tarea>();
 }

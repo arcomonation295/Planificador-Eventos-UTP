@@ -1,34 +1,41 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import Swal from 'sweetalert2';
 
 export const CrearEvento = () => {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({ titulo: '', fecha: '', lugar: '', descripcion: '' });
+  // Agregamos 'permitirAlbum' al estado
+  const [formData, setFormData] = useState({ 
+      titulo: '', fecha: '', lugar: '', descripcion: '', permitirAlbum: false 
+  });
 
-  const handleChange = (e: any) => setFormData({...formData, [e.target.name]: e.target.value});
+  const handleChange = (e: any) => {
+      const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+      setFormData({...formData, [e.target.name]: value});
+  };
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
+    
+    // Validación de fecha
+    if (new Date(formData.fecha) < new Date(new Date().setHours(0,0,0,0))) {
+        Swal.fire({ icon: 'warning', title: 'Fecha Inválida', text: 'El evento no puede ser en el pasado.' });
+        return;
+    }
+
     try {
-        console.log("Enviando datos al servidor..."); // Esto saldrá en la consola del navegador (F12)
-        
-        // ENVÍA AL PUERTO 5066 (El que te salió en la pantalla negra)
         await axios.post('http://localhost:5066/api/eventos', {
             ...formData,
-            idUsuario: 1 
+            idUsuario: Number(localStorage.getItem('idUsuario')) || 1
         });
         
-        alert('¡Evento guardado en la Base de Datos!');
-        navigate('/dashboard'); 
-    } catch (error: any) {
+        Swal.fire({ icon: 'success', title: '¡Evento Creado!', showConfirmButton: false, timer: 1500 })
+            .then(() => navigate('/dashboard'));
+            
+    } catch (error) {
         console.error(error);
-        // ESTO TE MOSTRARÁ EL MENSAJE REAL DEL SERVIDOR
-        if (error.response && error.response.data) {
-            alert(`Error del Servidor: ${JSON.stringify(error.response.data)}`);
-        } else {
-            alert('Error al conectar. Verifica la pantalla negra.');
-        }
+        Swal.fire({ icon: 'error', title: 'Error', text: 'Revisa que el servidor (pantalla negra) esté prendido.' });
     }
   }
 
@@ -37,16 +44,13 @@ export const CrearEvento = () => {
       <div className="row justify-content-center">
         <div className="col-md-8">
           <div className="card shadow border-0">
-            <div className="card-header bg-success text-white">
-              <h3 className="mb-0 fw-bold">Nuevo Evento Real</h3>
-            </div>
+            <div className="card-header bg-success text-white"><h3 className="mb-0 fw-bold">Nuevo Evento</h3></div>
             <div className="card-body p-4">
               <form onSubmit={handleSubmit}>
                 <div className="mb-3">
-                  <label className="form-label fw-bold">Título del Evento</label>
+                  <label className="form-label fw-bold">Título</label>
                   <input type="text" className="form-control" name="titulo" onChange={handleChange} required placeholder="Ej: Graduación" />
                 </div>
-                
                 <div className="row">
                     <div className="col-md-6 mb-3">
                         <label className="form-label fw-bold">Fecha</label>
@@ -54,13 +58,19 @@ export const CrearEvento = () => {
                     </div>
                     <div className="col-md-6 mb-3">
                         <label className="form-label fw-bold">Lugar</label>
-                        <input type="text" className="form-control" name="lugar" onChange={handleChange} placeholder="Ej: Auditorio UTP" />
+                        <input type="text" className="form-control" name="lugar" onChange={handleChange} placeholder="Ej: UTP" />
                     </div>
                 </div>
-
-                <div className="mb-4">
+                <div className="mb-3">
                   <label className="form-label fw-bold">Descripción</label>
                   <textarea className="form-control" rows={3} name="descripcion" onChange={handleChange}></textarea>
+                </div>
+
+                {/* NUEVO: CHECKBOX ÁLBUM */}
+                <div className="form-check form-switch mb-4 p-3 bg-light rounded border">
+                    <input className="form-check-input" type="checkbox" id="albumCheck" name="permitirAlbum" onChange={handleChange} />
+                    <label className="form-check-label fw-bold" htmlFor="albumCheck">📸 Habilitar Álbum de Fotos Compartido</label>
+                    <div className="small text-muted">Si activas esto, tus invitados podrán subir fotos al evento.</div>
                 </div>
 
                 <div className="d-flex justify-content-between">
